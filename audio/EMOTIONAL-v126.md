@@ -44,3 +44,18 @@ No change — tower/LSO/trap lines are already calm and professional by design
   texts identical or the CLIPS keys must move with them.
 - Suggested follow-up (GPT side, not in this branch): a first-lock "Tally!" call in
   updateLock — left out here because updateLock is combat-system code.
+
+## Addendum (owner request, 2026-11-30): first-sighting + first-lock clips
+Two more clips produced and registered in CLIPS (total now 76), same voice + texture:
+- "Pilot: Tally! Tally! Enemy aircraft in sight!" -> audio/pilot-tally-first.mp3 (excited, +10% tempo)
+- "Pilot: I've got him! Lock is good — I've got him!" -> audio/pilot-got-him.mp3 (excited, +8% tempo)
+
+Trigger hooks are NOT wired in this branch (updateLock / air-target logic is GPT's
+combat system; wiring lands at merge time). Merge-time spec:
+- Tally: once per sortie, the first time an air target (t.air) is alive within 900 m
+  while sector===4 -> radio('Pilot: Tally! Tally! Enemy aircraft in sight!')
+- Lock: once per sortie, the first frame `locked` becomes non-null after updateLock()
+  (next to the lockBeepAt scheduler) -> radio('Pilot: I\'ve got him! Lock is good — I\'ve got him!')
+- Both flags reset where `launched=true` is set in the launch handler.
+- Note the apostrophes: the lock segment needs \' escapes inside single-quoted JS strings;
+  the CLIPS key above already matches that exact segment text.
